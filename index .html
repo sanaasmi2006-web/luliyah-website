@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LULÍYAH — Anti-Tarnish Jewellery. All under ₹399.</title>
+<meta name="description" content="Discover everyday anti-tarnish jewellery by LULÍYAH — rings, necklaces, bangles and bracelets. All under ₹399. Free shipping across Tamil Nadu." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Faustina:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ═══════════════════════════════════════════════════════════
+   LULÍYAH — Design Tokens & Reset
+═══════════════════════════════════════════════════════════ */
+:root {
+  --brand:        #714343;
+  --brand-light:  #faf0ee;
+  --brand-dark:   #5a3535;
+  --text-dark:    #1c1c19;
+  --text-mid:     #514343;
+  --text-muted:   #714343;
+  --border:       #d6c2c1;
+  --bg-cream:     #fdf9f5;
+  --bg-warm:      #f7f3ef;
+  --bg-blush:     #faf0ee;
+  --bg-card:      #f1ede9;
+  --white:        #ffffff;
+  --gold:         #c5a059;
+  --star:         #d4a017;
+  --radius-sm:    8px;
+  --radius-md:    16px;
+  --radius-lg:    24px;
+  --radius-pill:  9999px;
+  --shadow-sm:    0 1px 2px rgba(0,0,0,.05);
+  --shadow-md:    0 4px 16px rgba(113,67,67,.10);
+  --transition:   .2s ease;
+  --max-w:        1240px;
+  --font-head:    'Faustina', serif;
+  --font-body:    'Poppins', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-cream);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+ul, ol { list-style: none; }
+
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.section-pad { padding: 64px 0; }
+
+/* ═══════════════════════════════════════════════════════════
+   ANNOUNCEMENT BAR
+═══════════════════════════════════════════════════════════ */
+.announcement-bar {
+  background: var(--brand);
+  color: #fff;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .5px;
+}
+.announcement-bar span { color: var(--gold); }
+
+/* ═══════════════════════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════════════════════ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(253,249,245,.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.navbar-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.nav-logo {
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: .5px;
+  flex-shrink: 0;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-mid);
+  letter-spacing: .3px;
+  transition: color var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: var(--brand);
+  transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--brand); }
+.nav-links a:hover::after { width: 100%; }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.nav-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text-mid);
+  font-size: 17px;
+  transition: all var(--transition);
+  position: relative;
+}
+.nav-btn:hover { border-color: var(--brand); color: var(--brand); }
+.cart-count {
+  position: absolute;
+  top: -4px; right: -4px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  min-width: 16px; height: 16px;
+  border-radius: var(--radius-pill);
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 3px;
+  display: none;
+}
+.cart-count.visible { display: flex; }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  cursor: pointer;
+}
+.hamburger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--text-mid);
+  border-radius: 2px;
+  transition: all var(--transition);
+}
+
+/* Mobile nav */
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background: var(--bg-cream);
+  border-top: 1px solid var(--border);
+  padding: 16px 32px 24px;
+  gap: 2px;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-mid);
+  border-bottom: 1px solid var(--border);
+}
+.mobile-nav a:last-child { border-bottom: none; }
+
+/* ═══════════════════════════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════════════════════════ */
+#hero {
+  background: var(--bg-cream);
+  border-bottom: 1px solid var(--border);
+  padding: 64px 0 72px;
+}
+.hero-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-blush);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-mid);
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero-badge-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.hero-h1 {
+  font-family: var(--font-head);
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.18;
+  letter-spacing: -.5px;
+  margin-bottom: 8px;
+}
+.hero-sub {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--brand);
+  margin-bottom: 20px;
+}
+.hero-desc {
+  font-size: 15px;
+  color: var(--text-mid);
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+.hero-price-line {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+.hero-price-line em { color: var(--brand); font-style: normal; }
+.trust-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.trust-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-mid);
+  letter-spacing: .3px;
+}
+.trust-pill svg { color: var(--brand); flex-shrink: 0; }
+.trust-sep { color: var(--border); font-size: 18px; }
+.hero-ctas { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--brand);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 12px 24px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+  transition: all var(--transition);
+  border: 1px solid var(--brand);
+}
+.btn-primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--white);
+  color: var(--brand);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 12px 24px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+  transition: all var(--transition);
+}
+.btn-secondary:hover { border-color: var(--brand); background: var(--bg-blush); }
+.hero-ig {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-mid);
+}
+.hero-ig strong { color: var(--text-dark); }
+.hero-ig svg { color: var(--brand); }
+/* Hero image grid */
+.hero-images {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 12px;
+  height: 420px;
+}
+.hero-img-main {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-warm);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.hero-img-main img { width: 100%; height: 100%; object-fit: cover; }
+.hero-img-col { display: flex; flex-direction: column; gap: 12px; }
+.hero-img-sm {
+  flex: 1;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-warm);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.hero-img-sm img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ═══════════════════════════════════════════════════════════
+   SECTION HEADERS
+═══════════════════════════════════════════════════════════ */
+.section-header { margin-bottom: 32px; }
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.section-h2 {
+  font-family: var(--font-head);
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.24;
+  letter-spacing: -.25px;
+  margin-bottom: 10px;
+}
+.section-desc {
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.6;
+  max-width: 640px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SHOP BY CATEGORY
+═══════════════════════════════════════════════════════════ */
+#categories {
+  background: var(--bg-warm);
+  border-bottom: 1px solid var(--border);
+}
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+/* Row 2: col-1 smaller, col-2+3 merged for Ring Chain */
+.category-grid .cat-card:nth-child(5) {
+  grid-column: 2 / 4;
+}
+.cat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+.cat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.cat-img-wrap {
+  aspect-ratio: 4/3;
+  background: var(--bg-card);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+/* Ring chain card: image side-by-side with text */
+.cat-card.wide { flex-direction: row; }
+.cat-card.wide .cat-img-wrap {
+  width: 50%;
+  aspect-ratio: unset;
+  min-height: 260px;
+}
+.cat-card.wide .cat-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.cat-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.cat-card:hover .cat-img-wrap img { transform: scale(1.04); }
+.cat-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 6px;
+  background: var(--bg-blush);
+  color: var(--text-mid);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .3px;
+}
+.cat-placeholder svg { color: var(--border); opacity: .7; }
+.cat-body { padding: 16px; }
+.cat-h3 {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+.cat-tagline { font-size: 13px; color: var(--text-mid); margin-bottom: 14px; }
+.btn-cat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 9px 17px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--brand);
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  transition: all var(--transition);
+  text-align: center;
+}
+.btn-cat:hover { background: var(--bg-blush); border-color: var(--brand); }
+
+/* ═══════════════════════════════════════════════════════════
+   MOST-LOVED / PRODUCT GRID
+═══════════════════════════════════════════════════════════ */
+#products { background: var(--bg-cream); border-bottom: 1px solid var(--border); }
+.products-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.filter-btn {
+  padding: 5px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  background: var(--bg-warm);
+  color: var(--text-mid);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.product-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.product-card[data-hidden="true"] { display: none; }
+.product-img-wrap {
+  position: relative;
+  aspect-ratio: 4/5;
+  background: var(--bg-warm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.product-card:hover .product-img-wrap img { transform: scale(1.05); }
+.product-img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 6px;
+  background: var(--bg-blush);
+  color: var(--text-mid);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .3px;
+}
+.product-img-placeholder svg { opacity: .4; }
+.badge-tarnish {
+  position: absolute;
+  top: 8px; left: 8px;
+  background: rgba(255,255,255,.95);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-mid);
+  letter-spacing: .3px;
+}
+.btn-wishlist {
+  position: absolute;
+  top: 8px; right: 8px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.95);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  color: var(--text-mid);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.btn-wishlist:hover, .btn-wishlist.active { color: var(--brand); border-color: var(--brand); }
+.btn-wishlist.active { background: var(--bg-blush); }
+.product-info { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.product-cat-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-mid);
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+.product-name { font-size: 15px; font-weight: 500; color: var(--text-dark); line-height: 1.3; }
+.product-price { font-size: 14px; font-weight: 500; color: var(--brand); letter-spacing: .2px; }
+.product-actions { display: flex; gap: 6px; padding: 0 16px 14px; }
+.btn-add-bag {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--brand);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .3px;
+  transition: background var(--transition);
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+.btn-add-bag:hover { background: var(--brand-dark); }
+.btn-quick-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-mid);
+  letter-spacing: .3px;
+  transition: all var(--transition);
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.btn-quick-view:hover { border-color: var(--brand); color: var(--brand); }
+
+/* View All row */
+.view-all-row { text-align: center; margin-top: 32px; }
+
+/* Ring Chain Highlight */
+.ring-chain-highlight {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+.rch-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.rch-title { font-family: var(--font-head); font-size: 22px; font-weight: 600; color: var(--text-dark); }
+.rch-sub { font-size: 13px; color: var(--text-mid); }
+.rch-view-link { font-size: 12px; font-weight: 500; color: var(--brand); letter-spacing: .3px; border-bottom: 1px solid var(--border); padding-bottom: 1px; transition: border-color var(--transition); }
+.rch-view-link:hover { border-color: var(--brand); }
+.rch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.rch-card {
+  display: flex;
+  gap: 16px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.rch-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.rch-thumb {
+  width: 110px; height: 110px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-warm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.rch-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.rch-thumb-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+.rch-info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.rch-badge {
+  display: inline-block;
+  background: rgba(255,255,255,.95);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-mid);
+  letter-spacing: .3px;
+  align-self: flex-start;
+}
+.rch-name { font-size: 15px; font-weight: 500; color: var(--text-dark); }
+.rch-price { font-size: 14px; font-weight: 500; color: var(--brand); }
+.rch-actions { display: flex; gap: 6px; margin-top: 6px; }
+.btn-rch-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--transition);
+  letter-spacing: .3px;
+}
+.btn-rch-add:hover { background: var(--brand-dark); }
+.btn-rch-view {
+  display: inline-flex; align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: all var(--transition);
+  letter-spacing: .3px;
+}
+.btn-rch-view:hover { border-color: var(--brand); color: var(--brand); }
+
+/* ═══════════════════════════════════════════════════════════
+   PROMISE SECTION
+═══════════════════════════════════════════════════════════ */
+#promise {
+  background: var(--bg-blush);
+  border-bottom: 1px solid var(--border);
+}
+.promise-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.promise-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.promise-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-blush);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+.promise-h3 {
+  font-family: var(--font-head);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+  letter-spacing: .3px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.promise-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+.promise-footer {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 14px;
+  color: var(--brand);
+  font-style: italic;
+  font-family: var(--font-head);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CUSTOMER REVIEWS
+═══════════════════════════════════════════════════════════ */
+#reviews { background: var(--bg-cream); border-bottom: 1px solid var(--border); }
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.review-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+.review-img {
+  aspect-ratio: 4/3;
+  background: var(--bg-warm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.review-img img { width: 100%; height: 100%; object-fit: cover; }
+.review-img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  background: var(--bg-blush);
+}
+.review-body { padding: 18px 16px; flex: 1; display: flex; flex-direction: column; }
+.stars { display: flex; gap: 2px; color: var(--star); font-size: 14px; margin-bottom: 8px; }
+.review-verified { font-size: 11px; color: var(--gold); font-weight: 500; letter-spacing: .3px; margin-left: 8px; align-self: center; }
+.review-quote {
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.65;
+  font-style: italic;
+  flex: 1;
+  margin-bottom: 16px;
+}
+.review-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 14px; }
+.reviewer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.reviewer-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-blush);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.reviewer-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.reviewer-name { font-size: 14px; font-weight: 500; color: var(--text-dark); }
+.reviewer-product { font-size: 12px; color: var(--text-mid); }
+
+/* ═══════════════════════════════════════════════════════════
+   ENQUIRY FORM
+═══════════════════════════════════════════════════════════ */
+#enquiry {
+  background: var(--bg-warm);
+  border-bottom: 1px solid var(--border);
+}
+.enquiry-inner {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+.enquiry-inner .section-h2 { margin-left: auto; margin-right: auto; }
+.enquiry-inner .section-desc { margin: 0 auto 28px; }
+.enquiry-form { display: flex; flex-direction: column; gap: 12px; }
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+}
+.form-field label { font-size: 12px; font-weight: 500; color: var(--text-mid); letter-spacing: .3px; }
+.form-field input {
+  padding: 11px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-dark);
+  background: var(--white);
+  transition: border-color var(--transition);
+  outline: none;
+}
+.form-field input:focus { border-color: var(--brand); }
+.form-field input::placeholder { color: #b0a0a0; }
+.btn-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 13px 28px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .4px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--transition);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+.btn-submit:hover { background: var(--brand-dark); }
+.btn-submit:disabled { opacity: .65; cursor: not-allowed; }
+.form-msg {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  display: none;
+}
+.form-msg.success { color: #3a7a52; display: block; }
+.form-msg.error   { color: #c0392b; display: block; }
+
+/* ═══════════════════════════════════════════════════════════
+   INSTAGRAM
+═══════════════════════════════════════════════════════════ */
+#instagram {
+  background: var(--bg-cream);
+  border-bottom: 1px solid var(--border);
+}
+.ig-header { text-align: center; margin-bottom: 28px; }
+.ig-eyebrow { font-size: 11px; font-weight: 500; color: var(--text-mid); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+.ig-h2 {
+  font-family: var(--font-head);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+.ig-sub { font-size: 14px; color: var(--text-mid); }
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.ig-item {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  background: var(--bg-warm);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid var(--border);
+}
+.ig-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.ig-item:hover img { transform: scale(1.06); }
+.ig-item-overlay {
+  position: absolute; inset: 0;
+  background: rgba(113,67,67,.0);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  color: #fff;
+  transition: background var(--transition);
+  opacity: 0;
+}
+.ig-item:hover .ig-item-overlay { opacity: 1; background: rgba(113,67,67,.4); }
+.ig-item-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  background: var(--bg-blush);
+}
+.ig-cta-row { text-align: center; margin-top: 28px; }
+.btn-ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--brand);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 12px 28px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .3px;
+  transition: background var(--transition);
+  text-transform: uppercase;
+}
+.btn-ig:hover { background: var(--brand-dark); }
+
+/* ═══════════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════════ */
+footer {
+  background: var(--text-dark);
+  color: rgba(255,255,255,.75);
+  padding: 56px 0 32px;
+}
+.footer-grid {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.2fr;
+  gap: 40px;
+}
+.footer-logo {
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.footer-logo span { color: var(--gold); }
+.footer-tagline { font-size: 13px; line-height: 1.6; margin-bottom: 20px; color: rgba(255,255,255,.65); }
+.footer-social { display: flex; gap: 10px; }
+.footer-social a {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  color: rgba(255,255,255,.7);
+  transition: all var(--transition);
+}
+.footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+.footer-col h4 {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,.9);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.footer-col ul { display: flex; flex-direction: column; gap: 8px; }
+.footer-col ul li a {
+  font-size: 13px;
+  color: rgba(255,255,255,.6);
+  transition: color var(--transition);
+}
+.footer-col ul li a:hover { color: #fff; }
+.footer-contact p { font-size: 13px; color: rgba(255,255,255,.6); line-height: 1.6; margin-bottom: 6px; }
+.footer-contact a { color: rgba(255,255,255,.75); }
+.footer-contact a:hover { color: #fff; }
+.footer-bottom {
+  max-width: var(--max-w);
+  margin: 40px auto 0;
+  padding: 20px 32px 0;
+  border-top: 1px solid rgba(255,255,255,.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: rgba(255,255,255,.45);
+}
+.footer-bottom a { color: rgba(255,255,255,.55); transition: color var(--transition); }
+.footer-bottom a:hover { color: rgba(255,255,255,.85); }
+.footer-payment { display: flex; gap: 8px; align-items: center; font-size: 11px; }
+.payment-badge {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255,255,255,.65);
+  letter-spacing: .3px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CART DRAWER
+═══════════════════════════════════════════════════════════ */
+.cart-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.35);
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+.cart-drawer {
+  position: fixed;
+  top: 0; right: 0;
+  width: 400px; max-width: 95vw;
+  height: 100%;
+  background: var(--bg-cream);
+  z-index: 2001;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform .3s ease;
+  box-shadow: -4px 0 24px rgba(0,0,0,.12);
+}
+.cart-drawer.open { transform: translateX(0); }
+.cart-header {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cart-title {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+.cart-close {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.cart-close:hover { border-color: var(--brand); color: var(--brand); }
+.cart-items { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+.cart-empty { text-align: center; padding: 60px 20px; }
+.cart-empty-icon { font-size: 48px; margin-bottom: 12px; }
+.cart-empty p { font-size: 14px; color: var(--text-mid); }
+.cart-item {
+  display: flex;
+  gap: 12px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+.cart-item-img {
+  width: 72px; height: 72px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-warm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
+.cart-item-img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  background: var(--bg-blush);
+}
+.cart-item-details { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.cart-item-cat { font-size: 10px; font-weight: 500; color: var(--text-mid); letter-spacing: .4px; text-transform: uppercase; }
+.cart-item-name { font-size: 13px; font-weight: 500; color: var(--text-dark); }
+.cart-item-price { font-size: 13px; font-weight: 500; color: var(--brand); }
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.qty-btn {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: all var(--transition);
+  line-height: 1;
+}
+.qty-btn:hover { border-color: var(--brand); color: var(--brand); }
+.qty-num { font-size: 13px; font-weight: 500; color: var(--text-dark); min-width: 20px; text-align: center; }
+.cart-item-remove {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: color var(--transition);
+  padding: 2px 4px;
+}
+.cart-item-remove:hover { color: #c0392b; }
+.cart-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--white);
+}
+.cart-subtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+.cart-subtotal-amount { font-size: 17px; font-weight: 600; color: var(--brand); }
+.cart-shipping-note { font-size: 11px; color: var(--text-mid); margin-bottom: 14px; }
+.btn-checkout {
+  width: 100%;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .3px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--transition);
+  text-transform: uppercase;
+}
+.btn-checkout:hover { background: var(--brand-dark); }
+.btn-continue-shopping {
+  width: 100%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 11px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-mid);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition);
+  margin-top: 8px;
+  background: none;
+  text-transform: uppercase;
+  letter-spacing: .3px;
+}
+.btn-continue-shopping:hover { border-color: var(--brand); color: var(--brand); }
+
+/* ═══════════════════════════════════════════════════════════
+   CHECKOUT MODAL
+═══════════════════════════════════════════════════════════ */
+.checkout-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 3000;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 24px 16px 40px;
+}
+.checkout-overlay.open { display: flex; }
+.checkout-modal {
+  background: var(--bg-cream);
+  border-radius: var(--radius-lg);
+  width: 100%; max-width: 680px;
+  margin: auto;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+.checkout-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+}
+.checkout-modal-title { font-family: var(--font-head); font-size: 20px; font-weight: 600; color: var(--text-dark); }
+.checkout-close {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; cursor: pointer;
+  color: var(--text-mid);
+  transition: all var(--transition);
+}
+.checkout-close:hover { border-color: var(--brand); color: var(--brand); }
+.checkout-body { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 600px) { .checkout-body { grid-template-columns: 1fr; } }
+.checkout-section { display: flex; flex-direction: column; gap: 12px; }
+.checkout-section-title { font-size: 12px; font-weight: 600; color: var(--text-mid); letter-spacing: .6px; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.checkout-field { display: flex; flex-direction: column; gap: 4px; }
+.checkout-field label { font-size: 12px; font-weight: 500; color: var(--text-mid); }
+.checkout-field input, .checkout-field textarea, .checkout-field select {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-dark);
+  background: var(--white);
+  transition: border-color var(--transition);
+  outline: none;
+}
+.checkout-field input:focus, .checkout-field textarea:focus, .checkout-field select:focus { border-color: var(--brand); }
+.checkout-field textarea { resize: vertical; min-height: 80px; }
+.order-summary { background: var(--bg-blush); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; }
+.order-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.order-item-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+.order-item-name { color: var(--text-mid); flex: 1; }
+.order-item-qty { color: var(--text-mid); padding: 0 8px; }
+.order-item-price { font-weight: 500; color: var(--text-dark); }
+.order-divider { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
+.order-total-row { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; color: var(--text-dark); }
+.order-total-price { color: var(--brand); }
+.order-shipping-note { font-size: 11px; color: var(--text-mid); margin-top: 8px; }
+/* Payment section */
+.payment-section {
+  grid-column: 1 / -1;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+.payment-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.payment-logo { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+.payment-secure { font-size: 11px; color: var(--text-mid); display: flex; align-items: center; gap: 4px; }
+.payment-coming-soon {
+  background: var(--bg-blush);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  text-align: center;
+}
+.payment-coming-soon p { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+.payment-coming-soon strong { color: var(--brand); }
+.payment-badges { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.payment-badge-item {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-mid);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 8px;
+  letter-spacing: .3px;
+}
+.btn-place-order {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--brand);
+  color: #fff;
+  border: none; border-radius: var(--radius-pill);
+  padding: 15px; font-size: 14px; font-weight: 500;
+  letter-spacing: .4px; text-transform: uppercase;
+  font-family: inherit; cursor: pointer;
+  transition: background var(--transition);
+}
+.btn-place-order:hover { background: var(--brand-dark); }
+
+/* ═══════════════════════════════════════════════════════════
+   QUICK VIEW MODAL
+═══════════════════════════════════════════════════════════ */
+.qv-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 3000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.qv-overlay.open { display: flex; }
+.qv-modal {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  width: 100%; max-width: 580px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 540px) { .qv-modal { grid-template-columns: 1fr; } }
+.qv-img-side {
+  background: var(--bg-warm);
+  min-height: 320px;
+  overflow: hidden;
+}
+.qv-img-side img { width: 100%; height: 100%; object-fit: cover; }
+.qv-img-placeholder {
+  width: 100%; height: 100%;
+  min-height: 320px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px;
+  background: var(--bg-blush);
+}
+.qv-info-side { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.qv-close {
+  align-self: flex-end;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; cursor: pointer;
+  color: var(--text-mid); transition: all var(--transition);
+}
+.qv-close:hover { border-color: var(--brand); color: var(--brand); }
+.qv-cat { font-size: 11px; font-weight: 500; color: var(--text-mid); letter-spacing: .5px; text-transform: uppercase; }
+.qv-name { font-family: var(--font-head); font-size: 22px; font-weight: 600; color: var(--text-dark); }
+.qv-price { font-size: 20px; font-weight: 600; color: var(--brand); }
+.qv-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; flex: 1; }
+.qv-badge { display: inline-flex; align-items: center; gap: 5px; background: var(--bg-blush); border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 4px 10px; font-size: 11px; font-weight: 500; color: var(--text-mid); }
+.qv-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+
+/* ═══════════════════════════════════════════════════════════
+   TOAST NOTIFICATION
+═══════════════════════════════════════════════════════════ */
+.toast {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  background: var(--text-dark);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 5000;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all .3s ease;
+  max-width: 320px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast-icon { font-size: 18px; }
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero-h1 { font-size: 36px; }
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .ig-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-images { height: 280px; }
+  .hero-h1 { font-size: 30px; }
+  .hero-sub { font-size: 17px; }
+  .category-grid { grid-template-columns: 1fr 1fr; }
+  .cat-card:nth-child(5) { grid-column: 1 / -1; }
+  .cat-card.wide { flex-direction: column; }
+  .cat-card.wide .cat-img-wrap { width: 100%; aspect-ratio: 4/3; min-height: unset; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .rch-grid { grid-template-columns: 1fr; }
+  .promise-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .ig-grid { grid-template-columns: repeat(3, 1fr); }
+  .section-h2 { font-size: 26px; }
+  .container { padding: 0 16px; }
+  .navbar-inner { padding: 0 16px; }
+  .footer-grid { padding: 0 16px; }
+  .footer-bottom { padding: 20px 16px 0; }
+}
+@media (max-width: 480px) {
+  .hero-inner { gap: 28px; }
+  .hero-images { height: 220px; }
+  .hero-h1 { font-size: 26px; }
+  .product-grid { grid-template-columns: 1fr 1fr; }
+  .ig-grid { grid-template-columns: repeat(2, 1fr); }
+  .rch-card { flex-direction: column; }
+  .rch-thumb { width: 100%; height: 160px; }
+  .checkout-body { grid-template-columns: 1fr; }
+  .qv-modal { grid-template-columns: 1fr; }
+  .hero-ctas { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  ✨ Free shipping across Tamil Nadu &nbsp;|&nbsp; Anti-tarnish jewellery <span>All under ₹399</span> &nbsp;|&nbsp; Shipping available across India
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="nav-logo">LULÍ<span>Y</span>AH</a>
+
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Shop</a>
+      <a href="#promise">About</a>
+      <a href="#enquiry">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn" aria-label="Search" title="Search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="nav-btn" id="wishlistNavBtn" aria-label="Wishlist" title="Wishlist">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <button class="nav-btn" id="cartNavBtn" aria-label="Cart" title="Your bag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <div class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#hero" onclick="closeMobileNav()">Home</a>
+    <a href="#categories" onclick="closeMobileNav()">Categories</a>
+    <a href="#products" onclick="closeMobileNav()">Shop</a>
+    <a href="#promise" onclick="closeMobileNav()">Our Promise</a>
+    <a href="#reviews" onclick="closeMobileNav()">Reviews</a>
+    <a href="#enquiry" onclick="closeMobileNav()">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="hero">
+  <div class="hero-inner">
+    <!-- Copy -->
+    <div class="hero-copy">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        LULÍYAH
+      </div>
+      <h1 class="hero-h1">"A little sparkle.<br>A lot of love."</h1>
+      <p class="hero-sub">Everyday jewellery, made to stay beautiful.</p>
+      <p class="hero-desc">
+        Discover your everyday favourites with Lulíyah — anti-tarnish
+        jewellery that brings a little sparkle to every outfit, every mood,
+        and every moment.
+      </p>
+      <p class="hero-price-line">Pretty pieces. Prices you'll love. <em>All under ₹399.</em></p>
+
+      <div class="trust-line">
+        <span class="trust-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Anti-tarnish jewellery
+        </span>
+        <span class="trust-sep">|</span>
+        <span class="trust-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Free shipping across Tamil Nadu
+        </span>
+        <span class="trust-sep">|</span>
+        <span class="trust-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Shipping across India
+        </span>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="#products" class="btn-primary">SHOP NOW</a>
+        <a href="#categories" class="btn-secondary">EXPLORE COLLECTION</a>
+      </div>
+
+      <div class="hero-ig">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <span>Follow our little jewellery world <strong>@_luliyah</strong></span>
+      </div>
+    </div>
+
+    <!-- Images -->
+    <div class="hero-images">
+      <div class="hero-img-main">
+        <!-- Replace src with your actual bamboo bangle photo -->
+        <div style="width:100%;height:100%;background:var(--bg-card);display:flex;align-items:center;justify-content:center;font-size:48px;color:var(--border);">
+          <span style="text-align:center;padding:20px;font-size:13px;font-weight:500;color:var(--text-mid);font-family:var(--font-body);">📸<br/>Bamboo Bangle<br/>Photo</span>
+        </div>
+      </div>
+      <div class="hero-img-col">
+        <div class="hero-img-sm">
+          <div style="width:100%;height:100%;background:var(--bg-card);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--text-mid);font-family:var(--font-body);text-align:center;padding:10px;">📸<br/>Heart Pendant Chains</div>
+        </div>
+        <div class="hero-img-sm">
+          <div style="width:100%;height:100%;background:var(--bg-card);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--text-mid);font-family:var(--font-body);text-align:center;padding:10px;">📸<br/>Clover Bracelet</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP BY CATEGORY -->
+<section id="categories" class="section-pad">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-h2">"A little something for every mood."</h2>
+      <p class="section-desc">Not sure what you're looking for? Start with what you love. From delicate little rings to bracelets that catch the light, there's something here for every kind of jewellery girl.</p>
+    </div>
+
+    <div class="category-grid">
+      <!-- Rings -->
+      <article class="cat-card">
+        <div class="cat-img-wrap">
+          <div class="cat-placeholder">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>
+            <span style="font-size:11px;text-align:center;">Ring Photo<br/>Placeholder</span>
+          </div>
+        </div>
+        <div class="cat-body">
+          <h3 class="cat-h3">RINGS</h3>
+          <p class="cat-tagline">Little rings, big feelings.</p>
+          <a href="#products" class="btn-cat" onclick="filterProducts('Rings')">SHOP CATEGORY</a>
+        </div>
+      </article>
+
+      <!-- Necklaces -->
+      <article class="cat-card">
+        <div class="cat-img-wrap">
+          <!-- Replace with your necklaces photo -->
+          <div class="cat-placeholder" style="background:var(--bg-card);">
+            <span style="font-size:28px;">📿</span>
+            <span style="font-size:11px;">Necklaces Photo</span>
+          </div>
+        </div>
+        <div class="cat-body">
+          <h3 class="cat-h3">NECKLACES</h3>
+          <p class="cat-tagline">Made to sit pretty, every day.</p>
+          <a href="#products" class="btn-cat" onclick="filterProducts('Necklaces')">SHOP CATEGORY</a>
+        </div>
+      </article>
+
+      <!-- Bangles -->
+      <article class="cat-card">
+        <div class="cat-img-wrap">
+          <div class="cat-placeholder" style="background:var(--bg-card);">
+            <span style="font-size:28px;">💫</span>
+            <span style="font-size:11px;">Bangles Photo</span>
+          </div>
+        </div>
+        <div class="cat-body">
+          <h3 class="cat-h3">BANGLES</h3>
+          <p class="cat-tagline">A little shine with every move.</p>
+          <a href="#products" class="btn-cat" onclick="filterProducts('Bangles')">SHOP CATEGORY</a>
+        </div>
+      </article>
+
+      <!-- Bracelets -->
+      <article class="cat-card">
+        <div class="cat-img-wrap">
+          <div class="cat-placeholder" style="background:var(--bg-card);">
+            <span style="font-size:28px;">✨</span>
+            <span style="font-size:11px;">Bracelets Photo</span>
+          </div>
+        </div>
+        <div class="cat-body">
+          <h3 class="cat-h3">BRACELETS</h3>
+          <p class="cat-tagline">Wear your wrists a little prettier.</p>
+          <a href="#products" class="btn-cat" onclick="filterProducts('Bracelets')">SHOP CATEGORY</a>
+        </div>
+      </article>
+
+      <!-- Ring Chain Bracelets — wide card -->
+      <article class="cat-card wide">
+        <div class="cat-img-wrap" style="background:var(--bg-card);">
+          <!-- Replace with ring chain bracelets photo -->
+          <div class="cat-placeholder" style="background:var(--bg-card);">
+            <span style="font-size:36px;">🔗</span>
+            <span style="font-size:11px;">Ring Chain Bracelet Photo</span>
+          </div>
+        </div>
+        <div class="cat-body">
+          <div>
+            <h3 class="cat-h3">RING CHAIN BRACELETS</h3>
+            <p class="cat-tagline">A delicate link from wrist to finger, made for effortless everyday grace.</p>
+          </div>
+          <a href="#products" class="btn-cat" onclick="filterProducts('Ring Chain Bracelets')">SHOP CATEGORY</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MOST-LOVED DESIGNS -->
+<section id="products" class="section-pad">
+  <div class="container">
+    <div class="products-top">
+      <div class="section-header" style="margin-bottom:0;">
+        <h2 class="section-h2">"The ones you keep coming back to."</h2>
+        <p class="section-desc">Some pieces just have a way of stealing hearts. These are the designs made for your everyday outfits, little celebrations, mirror selfies and all the moments in between.</p>
+      </div>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('Rings', this)">Rings</button>
+      <button class="filter-btn" onclick="filterProducts('Necklaces', this)">Necklaces</button>
+      <button class="filter-btn" onclick="filterProducts('Bangles', this)">Bangles</button>
+      <button class="filter-btn" onclick="filterProducts('Bracelets', this)">Bracelets</button>
+      <button class="filter-btn" onclick="filterProducts('Ring Chain Bracelets', this)">Ring Chain Bracelets</button>
+    </div>
+
+    <!-- Product grid — populated by JS -->
+    <div class="product-grid" id="productGrid"></div>
+
+    <div class="view-all-row">
+      <button class="btn-secondary" style="display:inline-flex;" onclick="filterProducts('all', document.querySelector('.filter-btn'))">VIEW ALL JEWELLERY</button>
+    </div>
+
+    <!-- Ring Chain Bracelets highlight row -->
+    <div class="ring-chain-highlight">
+      <div class="rch-header">
+        <div>
+          <div class="rch-title">Ring Chain Bracelets</div>
+          <div class="rch-sub">A delicate link from wrist to finger, made for effortless everyday grace.</div>
+        </div>
+        <a href="#" class="rch-view-link" onclick="filterProducts('Ring Chain Bracelets', null); return false;">View Ring Chain Bracelets →</a>
+      </div>
+      <div class="rch-grid" id="rchGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- THE LULÍYAH PROMISE -->
+<section id="promise" class="section-pad">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-h2">"Pretty jewellery. Honest promises."</h2>
+      <p class="section-desc">At Lulíyah, we believe shopping for jewellery should feel as lovely as wearing it. So here's a little promise behind every order you place with us.</p>
+    </div>
+
+    <div class="promise-grid">
+      <div class="promise-card">
+        <div class="promise-icon">✨</div>
+        <h3 class="promise-h3">Made to Stay Pretty</h3>
+        <p class="promise-desc">Our anti-tarnish jewellery is made for those little everyday moments when you want to shine without worrying about your jewellery losing its charm.</p>
+      </div>
+      <div class="promise-card">
+        <div class="promise-icon">🚚</div>
+        <h3 class="promise-h3">Free Shipping Across Tamil Nadu</h3>
+        <p class="promise-desc">A little sparkle shouldn't come with an extra shipping worry. Enjoy free shipping across Tamil Nadu.</p>
+      </div>
+      <div class="promise-card">
+        <div class="promise-icon">📍</div>
+        <h3 class="promise-h3">We Ship Across India</h3>
+        <p class="promise-desc">Wherever you are in India, a little Lulíyah love can make its way to you.</p>
+      </div>
+      <div class="promise-card">
+        <div class="promise-icon">📦</div>
+        <h3 class="promise-h3">Quick Delivery, Happy Surprises</h3>
+        <p class="promise-desc">We know the excitement of waiting for your parcel. We do our best to get your orders packed and on their way as quickly as possible.</p>
+      </div>
+    </div>
+
+    <p class="promise-footer">"From our little jewellery corner to your doorstep, with love ♡"</p>
+  </div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+<section id="reviews" class="section-pad">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-h2">"Don't just take our word for it."</h2>
+      <p class="section-desc">The sweetest part of Lulíyah isn't just the jewellery, it's seeing it become a part of your everyday. Here's what our lovely customers have to say.</p>
+    </div>
+
+    <div class="reviews-grid">
+      <!-- Review 1 -->
+      <article class="review-card">
+        <div class="review-img">
+          <!-- Replace with customer photo wearing daisy bangle -->
+          <div class="review-img-placeholder">📸</div>
+        </div>
+        <div class="review-body">
+          <div style="display:flex;align-items:center;">
+            <div class="stars">★★★★★</div>
+            <span class="review-verified">Verified Purchase</span>
+          </div>
+          <p class="review-quote">"Add genuine customer review here — e.g., how it looked on their wrist or how the parcel arrived."</p>
+          <hr class="review-divider" />
+          <div class="reviewer">
+            <div class="reviewer-avatar">🌸</div>
+            <div>
+              <div class="reviewer-name">[Customer Name]</div>
+              <div class="reviewer-product">Purchased: Daisy Bangle</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Review 2 -->
+      <article class="review-card">
+        <div class="review-img">
+          <!-- Replace with customer photo wearing heart pendant necklace -->
+          <div class="review-img-placeholder">📸</div>
+        </div>
+        <div class="review-body">
+          <div style="display:flex;align-items:center;">
+            <div class="stars">★★★★★</div>
+            <span class="review-verified">Verified Purchase</span>
+          </div>
+          <p class="review-quote">"Add genuine customer review here — e.g., everyday wear experience with the heart pendant chain."</p>
+          <hr class="review-divider" />
+          <div class="reviewer">
+            <div class="reviewer-avatar">💛</div>
+            <div>
+              <div class="reviewer-name">[Customer Name]</div>
+              <div class="reviewer-product">Purchased: Heart Pendant Necklace</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Review 3 -->
+      <article class="review-card">
+        <div class="review-img">
+          <!-- Replace with customer photo wearing clover bracelet -->
+          <div class="review-img-placeholder">📸</div>
+        </div>
+        <div class="review-body">
+          <div style="display:flex;align-items:center;">
+            <div class="stars">★★★★★</div>
+            <span class="review-verified">Verified Purchase</span>
+          </div>
+          <p class="review-quote">"Add genuine customer review here — or keep anonymous label if preferred."</p>
+          <hr class="review-divider" />
+          <div class="reviewer">
+            <div class="reviewer-avatar">🍀</div>
+            <div>
+              <div class="reviewer-name">[Customer / Anonymous]</div>
+              <div class="reviewer-product">Purchased: Clover Bracelet</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY FORM -->
+<section id="enquiry" class="section-pad">
+  <div class="container">
+    <div class="enquiry-inner">
+      <div class="section-eyebrow">Get in Touch</div>
+      <h2 class="section-h2" style="text-align:center;">Say Hello ♡</h2>
+      <p class="section-desc" style="text-align:center;">Have a question? Want to know more about a piece? Drop us a little note and we'll get back to you.</p>
+
+      <form class="enquiry-form" id="enquiryForm" onsubmit="submitEnquiry(event)">
+        <div class="form-field">
+          <label for="enquiryName">Your Name</label>
+          <input type="text" id="enquiryName" name="name" placeholder="e.g. Priya Nair" required />
+        </div>
+        <div class="form-field">
+          <label for="enquiryEmail">Email Address</label>
+          <input type="email" id="enquiryEmail" name="email" placeholder="e.g. priya@email.com" required />
+        </div>
+        <div class="form-field">
+          <label for="enquiryPhone">Phone Number</label>
+          <input type="tel" id="enquiryPhone" name="phone" placeholder="e.g. 9876543210" required />
+        </div>
+        <button type="submit" class="btn-submit" id="enquirySubmitBtn">
+          Send Message ✉️
+        </button>
+        <p class="form-msg" id="enquiryMsg"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM SECTION -->
+<section id="instagram" class="section-pad">
+  <div class="container">
+    <div class="ig-header">
+      <div class="ig-eyebrow">Follow Along</div>
+      <h2 class="ig-h2">"A little sparkle on your feed, too."</h2>
+      <p class="ig-sub">Tag us or follow along — we love seeing Lulíyah become a part of your everyday.</p>
+    </div>
+
+    <div class="ig-grid">
+      <!-- Replace each placeholder with your actual Instagram photos -->
+      <a href="https://instagram.com/_luliyah" target="_blank" rel="noopener" class="ig-item">
+        <div class="ig-item-placeholder">📸</div>
+        <div class="ig-item-overlay">📷</div>
+      </a>
+      <a href="https://instagram.com/_luliyah" target="_blank" rel="noopener" class="ig-item">
+        <div class="ig-item-placeholder">📸</div>
+        <div class="ig-item-overlay">📷</div>
+      </a>
+      <a href="https://instagram.com/_luliyah" target="_blank" rel="noopener" class="ig-item">
+        <div class="ig-item-placeholder">📸</div>
+        <div class="ig-item-overlay">📷</div>
+      </a>
+      <a href="https://instagram.com/_luliyah" target="_blank" rel="noopener" class="ig-item">
+        <div class="ig-item-placeholder">📸</div>
+        <div class="ig-item-overlay">📷</div>
+      </a>
+      <a href="https://instagram.com/_luliyah" target="_blank" rel="noopener" class="ig-item">
+        <div class="ig-item-placeholder">📸</div>
+        <div class="ig-item-overlay">📷</div>
+      </a>
+      <a href="https://instagram.com/_luliyah" target="_blank" rel="noopener" class="ig-item">
+        <div class="ig-item-placeholder">📸</div>
+        <div class="ig-item-overlay">📷</div>
+      </a>
+    </div>
+
+    <div class="ig-cta-row">
+      <a href="https://instagram.com/_luliyah" target="_blank" rel="noopener" class="btn-ig">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        FOLLOW US ON INSTAGRAM @_luliyah
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">LULÍ<span>Y</span>AH</div>
+      <p class="footer-tagline">Anti-tarnish jewellery that brings a little sparkle to every outfit, every mood, and every moment. All under ₹399.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/_luliyah" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#products">All Jewellery</a></li>
+        <li><a href="#categories" onclick="filterProducts('Rings')">Rings</a></li>
+        <li><a href="#categories" onclick="filterProducts('Necklaces')">Necklaces</a></li>
+        <li><a href="#categories" onclick="filterProducts('Bangles')">Bangles</a></li>
+        <li><a href="#categories" onclick="filterProducts('Bracelets')">Bracelets</a></li>
+        <li><a href="#categories" onclick="filterProducts('Ring Chain Bracelets')">Ring Chain Bracelets</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="#promise">Our Promise</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#enquiry">Contact Us</a></li>
+        <li><a href="https://instagram.com/_luliyah" target="_blank">Instagram</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h4>Contact</h4>
+      <p>📍 Tamil Nadu, India</p>
+      <p>📸 <a href="https://instagram.com/_luliyah" target="_blank">@_luliyah</a></p>
+      <p style="margin-top:12px;font-size:12px;">🚚 Free shipping across Tamil Nadu<br/>📦 Shipping available across India<br/>💎 All under ₹399</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 LULÍYAH. All rights reserved.</span>
+    <div class="footer-payment">
+      <span>Secure payments via</span>
+      <span class="payment-badge">CASHFREE</span>
+      <span class="payment-badge">UPI</span>
+      <span class="payment-badge">CARDS</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
+  <div class="cart-header">
+    <h2 class="cart-title">Your Bag 🛍️</h2>
+    <button class="cart-close" onclick="closeCart()" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span class="cart-subtotal-amount" id="cartTotal">₹0</span>
+    </div>
+    <p class="cart-shipping-note">🚚 Free shipping on Tamil Nadu orders · Pan-India shipping available</p>
+    <button class="btn-checkout" onclick="openCheckout()">PROCEED TO CHECKOUT →</button>
+    <button class="btn-continue-shopping" onclick="closeCart()">CONTINUE SHOPPING</button>
+  </div>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="checkout-overlay" id="checkoutOverlay">
+  <div class="checkout-modal">
+    <div class="checkout-modal-header">
+      <h2 class="checkout-modal-title">Checkout</h2>
+      <button class="checkout-close" onclick="closeCheckout()" aria-label="Close checkout">✕</button>
+    </div>
+    <div class="checkout-body">
+      <!-- Customer Details -->
+      <div class="checkout-section">
+        <div class="checkout-section-title">Your Details</div>
+        <div class="checkout-field">
+          <label>Full Name *</label>
+          <input type="text" id="coName" placeholder="Your full name" required />
+        </div>
+        <div class="checkout-field">
+          <label>Email Address *</label>
+          <input type="email" id="coEmail" placeholder="your@email.com" required />
+        </div>
+        <div class="checkout-field">
+          <label>Phone Number *</label>
+          <input type="tel" id="coPhone" placeholder="10-digit mobile number" required />
+        </div>
+      </div>
+
+      <!-- Delivery Details -->
+      <div class="checkout-section">
+        <div class="checkout-section-title">Delivery Address</div>
+        <div class="checkout-field">
+          <label>Full Address *</label>
+          <textarea id="coAddress" placeholder="House / Flat no., Street, Area" required></textarea>
+        </div>
+        <div class="checkout-field">
+          <label>City *</label>
+          <input type="text" id="coCity" placeholder="City" required />
+        </div>
+        <div class="checkout-field">
+          <label>State *</label>
+          <input type="text" id="coState" placeholder="State" value="Tamil Nadu" required />
+        </div>
+        <div class="checkout-field">
+          <label>Pincode *</label>
+          <input type="text" id="coPincode" placeholder="6-digit pincode" maxlength="6" required />
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="checkout-section">
+        <div class="checkout-section-title">Order Summary</div>
+        <div class="order-summary">
+          <div class="order-items" id="checkoutItems"></div>
+          <hr class="order-divider" />
+          <div class="order-total-row">
+            <span>Total</span>
+            <span class="order-total-price" id="checkoutTotal">₹0</span>
+          </div>
+          <p class="order-shipping-note">🚚 Free shipping (Tamil Nadu) · Standard rates elsewhere</p>
+        </div>
+      </div>
+
+      <!-- Payment -->
+      <div class="payment-section">
+        <div class="payment-header">
+          <span class="payment-logo">💳 Payment</span>
+          <span class="payment-secure">🔒 Secure & Encrypted</span>
+        </div>
+        <div class="payment-coming-soon">
+          <p><strong>Cashfree Payments</strong> integration is being set up and will be live very soon.</p>
+          <p style="margin-top:6px;">We will accept UPI, Cards, Net Banking and all major payment methods.</p>
+          <p style="margin-top:6px;font-size:12px;">To place an order right now, please <a href="#enquiry" style="color:var(--brand);font-weight:500;" onclick="closeCheckout()">contact us via the form</a> or DM us on <a href="https://instagram.com/_luliyah" target="_blank" style="color:var(--brand);font-weight:500;">Instagram @_luliyah</a>.</p>
+          <div class="payment-badges">
+            <span class="payment-badge-item">UPI</span>
+            <span class="payment-badge-item">VISA</span>
+            <span class="payment-badge-item">MASTERCARD</span>
+            <span class="payment-badge-item">NETBANKING</span>
+            <span class="payment-badge-item">CASHFREE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Place Order (ready for Cashfree hookup) -->
+      <button class="btn-place-order" onclick="placeOrder()">
+        🔒 PLACE ORDER (PAYMENT COMING SOON)
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div class="qv-overlay" id="qvOverlay" onclick="closeQV(event)">
+  <div class="qv-modal" onclick="event.stopPropagation()">
+    <div class="qv-img-side" id="qvImgSide">
+      <div class="qv-img-placeholder" id="qvImgPlaceholder">💎</div>
+    </div>
+    <div class="qv-info-side">
+      <button class="qv-close" onclick="closeQV()" aria-label="Close">✕</button>
+      <div class="qv-cat" id="qvCat"></div>
+      <div class="qv-name" id="qvName"></div>
+      <div class="qv-price" id="qvPrice"></div>
+      <div class="qv-badge">✨ Anti-Tarnish</div>
+      <p class="qv-desc" id="qvDesc"></p>
+      <div class="qv-actions">
+        <button class="btn-primary" id="qvAddBtn" style="width:100%;justify-content:center;">Add to Bag 🛍️</button>
+        <div style="font-size:11px;color:var(--text-mid);text-align:center;">🚚 Free shipping (Tamil Nadu) · Ships across India</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✅</span>
+  <span id="toastMsg">Added to bag!</span>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  LULÍYAH — App Script
+// ═══════════════════════════════════════════════════════════
+
+// ── Google Apps Script URL ──────────────────────────────────
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCsfFZ0-MvJ0p71fN9Ck_loCVMaAU7lRRkEXmfI_CgjWOG9e1BlL7VGzwBFvlN0afmbQ/exec";
+
+// ── Product Data ────────────────────────────────────────────
+// Replace image paths with your actual jewellery photo filenames
+// Place images in the same folder as index.html, or use full URLs
+const PRODUCTS = [
+  {
+    id: 1, category: "Rings",
+    name: "Delicate Stacking Ring",
+    price: 299,
+    image: "", // e.g. "images/ring-01.jpg"
+    desc: "A slim, elegant stacking ring crafted in anti-tarnish gold-plated metal. Perfect for everyday wear, alone or stacked.",
+    badge: "Anti-Tarnish"
+  },
+  {
+    id: 2, category: "Necklaces",
+    name: "Heart Pendant Chain",
+    price: 349,
+    image: "",
+    desc: "A dainty heart pendant on a fine chain — the kind you'll never want to take off. Available in gold and silver tones.",
+    badge: "Anti-Tarnish"
+  },
+  {
+    id: 3, category: "Necklaces",
+    name: "Snake Chain Necklace",
+    price: 329,
+    image: "",
+    desc: "A sleek, minimalist snake chain that sits beautifully at the collarbone. Pairs effortlessly with any neckline.",
+    badge: "Anti-Tarnish"
+  },
+  {
+    id: 4, category: "Bangles",
+    name: "Bamboo Bangle",
+    price: 299,
+    image: "",
+    desc: "An 18K gold-plated bamboo-textured bangle with a warm, earthy aesthetic. Looks stunning on its own or stacked.",
+    badge: "Anti-Tarnish"
+  },
+  {
+    id: 5, category: "Bangles",
+    name: "Daisy Bangle",
+    price: 279,
+    image: "",
+    desc: "A delicate bangle adorned with tiny daisy motifs — sweet, feminine and built to last.",
+    badge: "Anti-Tarnish"
+  },
+  {
+    id: 6, category: "Bracelets",
+    name: "Clover Charm Bracelet",
+    price: 319,
+    image: "",
+    desc: "A minimal gold clover charm bracelet worn beautifully on the wrist. The perfect everyday lucky charm.",
+    badge: "Anti-Tarnish"
+  },
+  {
+    id: 7, category: "Bracelets",
+    name: "Pearl Heart Bracelet",
+    price: 349,
+    image: "",
+    desc: "A dainty bracelet featuring pearl and heart accents — soft, feminine and endlessly wearable.",
+    badge: "Anti-Tarnish"
+  },
+  {
+    id: 8, category: "Bracelets",
+    name: "Black Clover Bracelet",
+    price: 289,
+    image: "",
+    desc: "A sleek bracelet featuring matte black clover charms for a subtle, edgy twist on the classic charm style.",
+    badge: "Anti-Tarnish"
+  },
+  {
+    id: 9, category: "Ring Chain Bracelets",
+    name: "Pearl Motif Ring Chain Bracelet",
+    price: 379,
+    image: "",
+    desc: "A delicate link from wrist to finger adorned with pearl motifs. Made for effortless everyday grace.",
+    badge: "Anti-Tarnish"
+  },
+  {
+    id: 10, category: "Ring Chain Bracelets",
+    name: "Green Clover Ring Chain Bracelet",
+    price: 369,
+    image: "",
+    desc: "A charming ring-to-wrist chain featuring a green clover centrepiece. Fresh, pretty and utterly wearable.",
+    badge: "Anti-Tarnish"
+  }
+];
+
+// ── Cart State ───────────────────────────────────────────────
+let cart = JSON.parse(localStorage.getItem("luliyah_cart") || "[]");
+let wishlist = JSON.parse(localStorage.getItem("luliyah_wishlist") || "[]");
+let currentQVProduct = null;
+
+// ── Emoji map for placeholder images ─────────────────────────
+const EMOJI_MAP = {
+  "Rings": "💍",
+  "Necklaces": "📿",
+  "Bangles": "✨",
+  "Bracelets": "💫",
+  "Ring Chain Bracelets": "🔗"
+};
+
+// ── Render Products ──────────────────────────────────────────
+function renderProducts(filter = "all") {
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML = "";
+
+  const filtered = filter === "all"
+    ? PRODUCTS
+    : PRODUCTS.filter(p => p.category === filter);
+
+  filtered.forEach(p => {
+    const inWishlist = wishlist.includes(p.id);
+    const imgHtml = p.image
+      ? `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><div class="product-img-placeholder" style="display:none;"><div>${EMOJI_MAP[p.category]||'💎'}</div><span>${p.category}</span></div>`
+      : `<div class="product-img-placeholder"><div style="font-size:36px;">${EMOJI_MAP[p.category]||'💎'}</div><span>Photo coming soon</span></div>`;
+
+    grid.innerHTML += `
+      <article class="product-card" data-id="${p.id}" data-category="${p.category}">
+        <div class="product-img-wrap">
+          ${imgHtml}
+          <span class="badge-tarnish">${p.badge}</span>
+          <button class="btn-wishlist ${inWishlist ? 'active' : ''}" onclick="toggleWishlist(${p.id}, this)" aria-label="Wishlist">
+            ${inWishlist ? '❤️' : '🤍'}
+          </button>
+        </div>
+        <div class="product-info">
+          <div class="product-cat-label">${p.category}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-price">₹${p.price.toLocaleString('en-IN')}</div>
+        </div>
+        <div class="product-actions">
+          <button class="btn-add-bag" onclick="addToCart(${p.id})">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            Add to Bag
+          </button>
+          <button class="btn-quick-view" onclick="openQV(${p.id})">Quick View</button>
+        </div>
+      </article>`;
+  });
+
+  // Ring Chain highlight row
+  renderRCH();
+}
+
+function renderRCH() {
+  const grid = document.getElementById("rchGrid");
+  if (!grid) return;
+  grid.innerHTML = "";
+  PRODUCTS.filter(p => p.category === "Ring Chain Bracelets").forEach(p => {
+    const imgHtml = p.image
+      ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='<div class=rch-thumb-placeholder>${EMOJI_MAP[p.category]}</div>'" />`
+      : `<div class="rch-thumb-placeholder">${EMOJI_MAP[p.category]}</div>`;
+    grid.innerHTML += `
+      <div class="rch-card">
+        <div class="rch-thumb">${imgHtml}</div>
+        <div class="rch-info">
+          <span class="rch-badge">Anti-Tarnish</span>
+          <div class="rch-name">${p.name}</div>
+          <div class="rch-price">₹${p.price.toLocaleString('en-IN')}</div>
+          <div class="rch-actions">
+            <button class="btn-rch-add" onclick="addToCart(${p.id})">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              Add to Bag
+            </button>
+            <button class="btn-rch-view" onclick="openQV(${p.id})">Quick View</button>
+          </div>
+        </div>
+      </div>`;
+  });
+}
+
+// ── Filter ───────────────────────────────────────────────────
+function filterProducts(cat, btn) {
+  renderProducts(cat === "all" ? "all" : cat);
+  if (btn) {
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+  document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+}
+
+// ── Cart ─────────────────────────────────────────────────────
+function addToCart(id) {
+  const product = PRODUCTS.find(p => p.id === id);
+  if (!product) return;
+  const existing = cart.find(i => i.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+  saveCart();
+  renderCartUI();
+  showToast(`${product.name} added to bag! 🛍️`, "✅");
+  openCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  saveCart();
+  renderCartUI();
+}
+
+function updateQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) return removeFromCart(id);
+  saveCart();
+  renderCartUI();
+}
+
+function saveCart() {
+  localStorage.setItem("luliyah_cart", JSON.stringify(cart));
+  updateCartCount();
+}
+
+function updateCartCount() {
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  const badge = document.getElementById("cartCount");
+  badge.textContent = total;
+  badge.classList.toggle("visible", total > 0);
+}
+
+function getCartTotal() {
+  return cart.reduce((s, i) => s + i.price * i.qty, 0);
+}
+
+function renderCartUI() {
+  const container = document.getElementById("cartItems");
+  const footer = document.getElementById("cartFooter");
+  const totalEl = document.getElementById("cartTotal");
+
+  if (cart.length === 0) {
+    container.innerHTML = `
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛍️</div>
+        <p>Your bag is empty.<br/>Add something beautiful!</p>
+        <br/>
+        <button class="btn-primary" onclick="closeCart();document.getElementById('products').scrollIntoView({behavior:'smooth'});" style="margin:0 auto;">SHOP NOW</button>
+      </div>`;
+    footer.style.display = "none";
+    return;
+  }
+
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item" data-id="${item.id}">
+      <div class="cart-item-img">
+        ${item.image
+          ? `<img src="${item.image}" alt="${item.name}" onerror="this.parentElement.innerHTML='<div class=cart-item-img-placeholder>${EMOJI_MAP[item.category]}</div>'" />`
+          : `<div class="cart-item-img-placeholder">${EMOJI_MAP[item.category] || '💎'}</div>`}
+      </div>
+      <div class="cart-item-details">
+        <div class="cart-item-cat">${item.category}</div>
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">₹${item.price.toLocaleString('en-IN')}</div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" onclick="updateQty(${item.id}, -1)" aria-label="Decrease quantity">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="updateQty(${item.id}, 1)" aria-label="Increase quantity">+</button>
+          <span class="cart-item-remove" onclick="removeFromCart(${item.id})" role="button" tabindex="0">Remove</span>
+        </div>
+      </div>
+    </div>`).join("");
+
+  footer.style.display = "block";
+  totalEl.textContent = "₹" + getCartTotal().toLocaleString("en-IN");
+}
+
+function openCart() {
+  document.getElementById("cartDrawer").classList.add("open");
+  document.getElementById("cartOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeCart() {
+  document.getElementById("cartDrawer").classList.remove("open");
+  document.getElementById("cartOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+// ── Wishlist ─────────────────────────────────────────────────
+function toggleWishlist(id, btn) {
+  const idx = wishlist.indexOf(id);
+  if (idx === -1) {
+    wishlist.push(id);
+    btn.classList.add("active");
+    btn.textContent = "❤️";
+    showToast("Added to wishlist ❤️", "❤️");
+  } else {
+    wishlist.splice(idx, 1);
+    btn.classList.remove("active");
+    btn.textContent = "🤍";
+  }
+  localStorage.setItem("luliyah_wishlist", JSON.stringify(wishlist));
+}
+
+// ── Checkout ─────────────────────────────────────────────────
+function openCheckout() {
+  closeCart();
+  renderCheckoutSummary();
+  document.getElementById("checkoutOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeCheckout() {
+  document.getElementById("checkoutOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+function renderCheckoutSummary() {
+  const el = document.getElementById("checkoutItems");
+  const total = document.getElementById("checkoutTotal");
+  el.innerHTML = cart.map(i =>
+    `<div class="order-item-row">
+      <span class="order-item-name">${i.name}</span>
+      <span class="order-item-qty">×${i.qty}</span>
+      <span class="order-item-price">₹${(i.price * i.qty).toLocaleString('en-IN')}</span>
+    </div>`
+  ).join("");
+  total.textContent = "₹" + getCartTotal().toLocaleString("en-IN");
+}
+
+function placeOrder() {
+  // Validate fields
+  const fields = ["coName","coEmail","coPhone","coAddress","coCity","coState","coPincode"];
+  for (const f of fields) {
+    if (!document.getElementById(f).value.trim()) {
+      showToast("Please fill in all delivery details.", "⚠️");
+      return;
+    }
+  }
+  // Cashfree integration will go here — backend Node.js/Express
+  showToast("Payment gateway coming very soon! DM us on Instagram to place your order now. 💌", "📸");
+}
+
+// ── Quick View ───────────────────────────────────────────────
+function openQV(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  currentQVProduct = p;
+  document.getElementById("qvCat").textContent = p.category;
+  document.getElementById("qvName").textContent = p.name;
+  document.getElementById("qvPrice").textContent = "₹" + p.price.toLocaleString("en-IN");
+  document.getElementById("qvDesc").textContent = p.desc;
+  const placeholder = document.getElementById("qvImgPlaceholder");
+  placeholder.textContent = EMOJI_MAP[p.category] || "💎";
+  if (p.image) {
+    const imgEl = document.getElementById("qvImgSide");
+    imgEl.innerHTML = `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='<div class=qv-img-placeholder>${EMOJI_MAP[p.category]||'💎'}</div>'" />`;
+  }
+  document.getElementById("qvAddBtn").onclick = () => { addToCart(p.id); closeQV(); };
+  document.getElementById("qvOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeQV(e) {
+  if (e && e.target !== document.getElementById("qvOverlay")) return;
+  document.getElementById("qvOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+  currentQVProduct = null;
+}
+
+// ── Enquiry form (Google Apps Script) ────────────────────────
+function submitEnquiry(e) {
+  e.preventDefault();
+  const btn  = document.getElementById("enquirySubmitBtn");
+  const msg  = document.getElementById("enquiryMsg");
+  const name  = document.getElementById("enquiryName").value.trim();
+  const email = document.getElementById("enquiryEmail").value.trim();
+  const phone = document.getElementById("enquiryPhone").value.trim();
+
+  btn.disabled = true;
+  btn.textContent = "Sending…";
+  msg.className = "form-msg";
+  msg.style.display = "none";
+
+  const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+
+  fetch(url, { method: "GET", mode: "no-cors" })
+    .then(() => {
+      msg.textContent = "✅ Message sent! We'll be in touch soon. ♡";
+      msg.className = "form-msg success";
+      document.getElementById("enquiryForm").reset();
+    })
+    .catch(() => {
+      msg.textContent = "❌ Something went wrong. Please try again or DM us on Instagram.";
+      msg.className = "form-msg error";
+    })
+    .finally(() => {
+      btn.disabled = false;
+      btn.textContent = "Send Message ✉️";
+    });
+}
+
+// ── Toast ─────────────────────────────────────────────────────
+function showToast(message, icon = "✅") {
+  const toast = document.getElementById("toast");
+  document.getElementById("toastMsg").textContent = message;
+  document.getElementById("toastIcon").textContent = icon;
+  toast.classList.add("show");
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => toast.classList.remove("show"), 3000);
+}
+
+// ── Mobile Nav ────────────────────────────────────────────────
+document.getElementById("hamburger").addEventListener("click", function () {
+  document.getElementById("mobileNav").classList.toggle("open");
+});
+function closeMobileNav() {
+  document.getElementById("mobileNav").classList.remove("open");
+}
+
+// ── Cart button ───────────────────────────────────────────────
+document.getElementById("cartNavBtn").addEventListener("click", () => {
+  renderCartUI();
+  openCart();
+});
+
+// ── Keyboard close ────────────────────────────────────────────
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    closeCart();
+    closeCheckout();
+    document.getElementById("qvOverlay").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+});
+
+// ── Init ──────────────────────────────────────────────────────
+renderProducts("all");
+updateCartCount();
+renderCartUI();
+</script>
+</body>
+</html>
